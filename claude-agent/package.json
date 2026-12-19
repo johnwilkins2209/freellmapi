@@ -17,6 +17,8 @@
     "@capacitor/core": "^9.2.0",
     "better-sqlite3": "^12.11.1",
     "express": "^5.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "ws": "^8.18.0",
     "zod": "^3.24.2"
   },
@@ -25,6 +27,8 @@
     "@types/better-sqlite3": "^7.6.13",
     "@types/express": "^5.0.1",
     "@types/node": "^22.14.0",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
     "@types/ws": "^8.18.0",
     "@vitejs/plugin-react": "^5.1.1",
     "concurrently": "^9.2.5",

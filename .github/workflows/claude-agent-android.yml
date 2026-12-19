@@ -1,0 +1,58 @@
+name: Claude Agent Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "claude-agent/**"
+      - ".github/workflows/claude-agent-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        working-directory: claude-agent
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: claude-agent
+        run: npm run build:client
+
+      - name: Sync Capacitor
+        working-directory: claude-agent
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: claude-agent/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Claude-Agent-Android-APK
+          path: claude-agent/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

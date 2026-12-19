@@ -1,0 +1,21 @@
+data/
+node_modules/
+client/dist/
+*.log
+.DS_Store
+
+# Local backups and private data
+backup_*/
+*.backup*
+*.bak*
+*.pre-*
+*.current
+*.wave-backup
+memory/
+
+*.before-*
+*.failed-restore-backup-*
+*.pwa-backup-*
+*.log
+.env*
+data/

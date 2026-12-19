@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/better-sqlite3": "^7.6.13",
     "@types/express": "^5.0.1",
     "@types/node": "^22.14.0",

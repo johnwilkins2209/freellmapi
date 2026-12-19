@@ -3,7 +3,7 @@ name: Claude Agent Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [android-apk]
     paths:
       - "claude-agent/**"
       - ".github/workflows/claude-agent-android.yml"
